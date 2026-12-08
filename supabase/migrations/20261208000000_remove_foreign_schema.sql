@@ -37,7 +37,10 @@ begin
 end;
 $$;
 
--- 4. Its tables, with their policies, triggers, indexes and realtime entries.
+-- 4. Its one function that returns rows of one of its tables, which blocks dropping that table.
+drop function if exists public.claim_app_events(text[], integer);
+
+-- 5. Its tables, with their policies, triggers, indexes and realtime entries.
 drop table if exists
   public.admin_audit,
   public.ai_spend_reservations,
@@ -110,7 +113,7 @@ drop table if exists
   public.table_xcards,
   public.user_ai_budgets;
 
--- 5. Its functions.
+-- 6. Its other functions.
 drop function if exists
   public.admin_audit_append(text, jsonb),
   public.admin_find_users(text, integer),
@@ -139,7 +142,6 @@ drop function if exists
   public.characters_campaign_attach_guard(),
   public.characters_player_shape_guard(),
   public.check_username_available(text),
-  public.claim_app_events(text[], integer),
   public.claim_area_entry(uuid, text),
   public.claim_character(uuid, uuid, uuid),
   public.claim_date_night_xcards(uuid),
